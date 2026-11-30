@@ -1,22 +1,30 @@
 # ParkEase – Smart Parking Management System
 
-A full-stack MERN application designed to simplify parking management across multiple locations. ParkEase provides a centralized dashboard to manage parking locations, slots, vehicles, bookings, parking records, payments, and staff.
+ParkEase is a full-stack MERN application designed to simplify parking management across multiple locations. It provides a centralized dashboard to manage parking locations, slots, vehicles, bookings, parking records, payments, and staff.
 
-## Features
+## 🔗 Project Links
 
-- **Dashboard:** View parking statistics, occupancy, revenue, and payment analytics.
+- **GitHub Repository:** https://github.com/qutbuddindahodwala52-del/ParkEase
+- **Clone Repository:**
+  ```bash
+  git clone https://github.com/qutbuddindahodwala52-del/ParkEase.git
+  ```
+
+## ✨ Features
+
+- **Dashboard:** Overview of parking statistics, occupancy, and revenue.
 - **Location Management:** Create, update, view, and manage multiple parking locations.
-- **Parking Slot Management:** Manage parking slots, vehicle types, and availability.
+- **Parking Slot Management:** Manage parking slots and their availability.
 - **Vehicle Management:** Register and manage vehicle information.
-- **Booking Management:** Create bookings and manage booking statuses.
-- **Parking Records:** Track vehicle entry and exit with automatic parking fee calculation.
+- **Booking Management:** Create and manage parking reservations.
+- **Parking Records:** Track vehicle entry and exit.
 - **Payment Management:** Record and manage parking payments.
-- **User Management:** Manage Admin, Manager, and Staff accounts.
-- **Role-Based Access:** Control access based on user roles.
+- **User Management:** Manage staff, managers, and admin accounts.
+- **Role-Based Access:** Different permissions for Admin, Manager, and Staff.
 - **Authentication:** Secure login and registration using JWT and bcrypt.
-- **Responsive UI:** Dashboard layout adapted for desktop, tablet, and mobile screens.
+- **Responsive UI:** Dashboard designed for desktop and mobile screens.
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 ### Frontend
 - React.js
@@ -26,17 +34,16 @@ A full-stack MERN application designed to simplify parking management across mul
 - Bootstrap
 - Lucide React
 - Recharts
-- CSS
 
 ### Backend
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
-- JWT Authentication
+- JSON Web Token (JWT)
 - bcryptjs
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 ParkEase/
@@ -46,10 +53,8 @@ ParkEase/
 │   └── src/
 │       ├── components/
 │       ├── context/
-│       ├── layouts/
 │       ├── pages/
-│       ├── services/
-│       └── App.jsx
+│       └── services/
 │
 ├── server/
 │   ├── config/
@@ -59,18 +64,18 @@ ParkEase/
 │   ├── routes/
 │   ├── uploads/
 │   ├── adminSetup.js
-│   ├── server.js
-│   └── .env
+│   └── server.js
 │
+├── .gitignore
 └── README.md
 ```
 
-## Installation and Setup
+## ⚙️ Installation & Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/qutbuddindahodwala52-del/ParkEase.git
 cd ParkEase
 ```
 
@@ -86,82 +91,89 @@ npm install
 Open another terminal:
 
 ```bash
-cd server
+cd ParkEase/server
 npm install
 ```
 
-### 4. Configure Environment Variables
+### 4. Environment Variables
 
 Create a `.env` file inside the `server` folder.
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_private_secret
+JWT_SECRET=your_secret_key
+
 ADMIN_NAME=Your Admin Name
 ADMIN_EMAIL=your_admin_email
 ADMIN_PASSWORD=your_admin_password
 ```
 
-**Important:** Never upload your actual `.env` file or credentials to GitHub.
+Replace the placeholder values with your own configuration.
 
-### 5. Start the Backend
+### 5. Create Initial Admin
 
-From the `server` directory:
-
-```bash
-npm run dev
-```
-
-### 6. Create the Initial Admin
-
-From the `server` directory, run:
+From the server folder:
 
 ```bash
 node adminSetup.js
 ```
 
-Run this when setting up the initial admin account.
-
-### 7. Start the Frontend
-
-From the `client` directory:
+### 6. Start Backend
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed by Vite in your browser.
+Backend runs at:
 
-## User Roles
+`http://localhost:5000`
 
-| Role | Access |
+### 7. Start Frontend
+
+Open another terminal:
+
+```bash
+cd client
+npm run dev
+```
+
+Frontend runs at:
+
+`http://localhost:5173`
+
+## 👥 User Roles
+
+| Role | Permissions |
 |---|---|
-| Admin | Full management access |
-| Manager | Assigned-location management |
-| Staff | Assigned-location operational access |
+| Admin | Full system management |
+| Manager | Manage assigned parking locations and operations |
+| Staff | View assigned locations and manage parking entry/exit |
 
-## Parking Fee Calculation
+## 💰 Parking Fee Calculation
 
-Parking charges are calculated automatically using the parking duration and the hourly rate configured for the selected location.
+Parking fees are calculated based on the hourly rate of the selected parking location and the parking duration.
 
-## Payment Information
+## 💳 Payment Information
 
-ParkEase currently supports recording payment methods such as Cash, Card, and UPI. Payment status management is part of the demo application; it does not connect to a real payment gateway.
+ParkEase supports recording Cash, Card, and UPI payment methods.
 
-## Future Improvements
+**Note:** This project records payment information for demonstration purposes. It does not integrate with a real payment gateway.
+
+## 🔒 Security Note
+
+Never commit or upload your actual `.env` file, MongoDB credentials, JWT secret, or admin password to GitHub. Keep all sensitive environment variables private.
+
+## 🚀 Future Improvements
 
 - Real payment gateway integration
-- Advanced reports and exports
-- Additional notification features
-- Production deployment and monitoring
+- Email and SMS notifications
+- Advanced parking analytics
+- Cloud deployment
+- Real-time parking availability updates
 
-## Author
+## 👨‍💻 Author
 
 **Qutbuddin**
 
-Made with ❤️ using the MERN Stack.
-
----
-
-⭐ If you find this project interesting, consider giving it a star!
+Made with ❤️ by Qutbuddin.
