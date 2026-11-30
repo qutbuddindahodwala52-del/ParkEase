@@ -1,0 +1,337 @@
+
+.vehicles-page {
+  width: 100%;
+}
+
+.vehicles-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 28px 0;
+}
+
+.vehicles-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 380px;
+  padding: 13px 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  color: #64748b;
+}
+
+.vehicles-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+}
+
+.vehicles-count {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.vehicles-count strong {
+  color: #172033;
+  margin-left: 5px;
+}
+
+.add-vehicle-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.add-vehicle-button:hover,
+.save-vehicle-button:hover {
+  background: #1d4ed8;
+}
+
+.vehicles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.vehicle-card {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.vehicle-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.vehicle-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.vehicle-type {
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vehicle-type.car {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.vehicle-type.bike {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+.vehicle-card h2 {
+  font-size: 21px;
+  color: #172033;
+  margin-bottom: 20px;
+}
+
+.vehicle-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid #f1f5f9;
+  font-size: 13px;
+}
+
+.vehicle-details span {
+  color: #64748b;
+}
+
+.vehicle-details strong {
+  color: #172033;
+  font-weight: 600;
+  text-align: right;
+}
+
+.vehicle-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.vehicle-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  padding: 9px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.vehicle-actions button:hover {
+  background: #f8fafc;
+}
+
+.vehicle-actions .delete-vehicle-button {
+  color: #dc2626;
+}
+
+.vehicles-empty {
+  padding: 65px 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  color: #94a3b8;
+}
+
+.vehicles-empty svg {
+  margin: 0 auto 15px;
+}
+
+.vehicles-empty h3 {
+  color: #172033;
+  margin-bottom: 8px;
+}
+
+.vehicles-empty p,
+.vehicles-message {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.vehicles-error {
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+/* Vehicle Modal */
+
+.vehicle-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 26px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.vehicle-modal .modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.vehicle-modal .modal-header h2 {
+  font-size: 20px;
+  color: #172033;
+  margin-bottom: 6px;
+}
+
+.vehicle-modal .modal-header p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.vehicle-modal .modal-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.vehicle-modal .modal-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.vehicle-modal .modal-form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.vehicle-modal .modal-form-group input,
+.vehicle-modal .modal-form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #172033;
+  font-size: 13px;
+}
+
+.vehicle-modal .modal-form-group input:focus,
+.vehicle-modal .modal-form-group select:focus {
+  border-color: #2563eb;
+}
+
+.vehicle-modal .modal-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.vehicle-modal .modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.vehicle-modal .cancel-button,
+.vehicle-modal .save-vehicle-button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vehicle-modal .cancel-button {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.vehicle-modal .save-vehicle-button {
+  background: #2563eb;
+  color: #fff;
+}
+
+.vehicle-modal .save-vehicle-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1100px) {
+  .vehicles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .vehicles-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .vehicles-search {
+    width: 100%;
+  }
+
+  .vehicles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicle-modal {
+    padding: 20px;
+  }
+
+  .vehicle-modal .modal-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

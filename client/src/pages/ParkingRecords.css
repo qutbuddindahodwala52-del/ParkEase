@@ -1,0 +1,358 @@
+
+.parking-records-page {
+  padding: 28px;
+}
+
+.parking-records-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.parking-records-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #172033;
+  margin: 0 0 6px;
+}
+
+.parking-records-header p {
+  color: #7b8497;
+  font-size: 14px;
+  margin: 0;
+}
+
+.parking-entry-btn,
+.parking-entry-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.parking-entry-btn:hover,
+.parking-entry-submit:hover {
+  background: #1d4ed8;
+}
+
+.parking-records-error {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.parking-records-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.parking-record-stat {
+  position: relative;
+  background: white;
+  border: 1px solid #edf0f5;
+  border-radius: 13px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.parking-record-stat span {
+  color: #7b8497;
+  font-size: 13px;
+}
+
+.parking-record-stat h2 {
+  color: #172033;
+  font-size: 27px;
+  margin: 10px 0 0;
+}
+
+.parking-record-stat svg {
+  position: absolute;
+  right: 20px;
+  top: 22px;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 7px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+}
+
+.parking-records-content {
+  background: white;
+  border: 1px solid #edf0f5;
+  border-radius: 13px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.parking-records-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.parking-records-toolbar h2 {
+  color: #172033;
+  font-size: 17px;
+  margin: 0;
+}
+
+.parking-record-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 260px;
+  padding: 10px 12px;
+  border: 1px solid #e5e9f0;
+  border-radius: 8px;
+  color: #8a94a6;
+}
+
+.parking-record-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #172033;
+}
+
+.parking-records-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.parking-records-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+
+.parking-records-table th {
+  background: #f8fafc;
+  color: #7b8497;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  padding: 14px;
+  white-space: nowrap;
+}
+
+.parking-records-table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid #f0f2f6;
+  color: #566176;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.parking-records-table td strong {
+  color: #172033;
+  font-weight: 600;
+}
+
+.parking-record-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.parking-record-status.active {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.parking-record-status.completed {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.parking-exit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  background: #fff1f2;
+  color: #e11d48;
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.parking-exit-btn:hover {
+  background: #ffe4e6;
+}
+
+.parking-no-action {
+  color: #a0a7b4;
+}
+
+.parking-record-empty {
+  text-align: center;
+  padding: 35px !important;
+  color: #8a94a6 !important;
+}
+
+.parking-record-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.parking-record-modal {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.parking-record-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.parking-record-modal-header h2 {
+  color: #172033;
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.parking-record-modal-header p {
+  color: #7b8497;
+  font-size: 13px;
+  margin: 0;
+}
+
+.parking-record-close {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 8px;
+  padding: 7px;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.parking-record-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.parking-record-form-group label {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.parking-record-form-group input,
+.parking-record-form-group select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+  color: #172033;
+  background: white;
+}
+
+.parking-record-form-group input:focus,
+.parking-record-form-group select:focus {
+  border-color: #2563eb;
+}
+
+.parking-no-slots {
+  color: #dc2626;
+  font-size: 12px;
+  margin: -5px 0 15px;
+}
+
+.parking-record-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.parking-record-cancel {
+  padding: 10px 16px;
+  background: #f1f5f9;
+  color: #475569;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.parking-entry-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.parking-records-loading {
+  padding: 40px;
+  text-align: center;
+  color: #64748b;
+}
+
+@media (max-width: 900px) {
+  .parking-records-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .parking-records-page {
+    padding: 16px;
+  }
+
+  .parking-records-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .parking-records-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .parking-records-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .parking-record-search {
+    width: 100%;
+  }
+}

@@ -1,0 +1,59 @@
+
+.app-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #f5f7fb;
+}
+
+.main-content {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-left: 255px;
+  min-width: 0;
+  transition: margin-left 0.3s ease;
+}
+
+.page-content {
+  width: 100%;
+  min-height: calc(100vh - 82px);
+  min-height: calc(100dvh - 82px);
+  padding: 28px 30px;
+  overflow-x: hidden;
+}
+
+/* Tablet and Mobile */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+  }
+
+  .page-content {
+    min-height: calc(100vh - 72px);
+    min-height: calc(100dvh - 72px);
+    padding: 22px 18px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .page-content {
+    min-height: calc(100vh - 66px);
+    min-height: calc(100dvh - 66px);
+    padding: 16px 12px;
+  }
+}
+
+/* Small Height Screens */
+@media (max-height: 600px) {
+  .page-content {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .main-content {
+    transition: none;
+  }
+}
