@@ -22,12 +22,14 @@ const app = express()
 
 // CORS Configuration
 app.use(cors({
-  origin: 'https://park-ease-eta.vercel.app',
+  origin: [
+    'https://park-ease-eta.vercel.app',
+    'http://localhost:5173'
+  ],
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }))
 
-// Middleware
 app.use(express.json())
 
 // API Routes
