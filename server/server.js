@@ -20,8 +20,14 @@ connectDB()
 
 const app = express()
 
+// CORS Configuration
+app.use(cors({
+  origin: 'https://park-ease-eta.vercel.app',
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}))
+
 // Middleware
-app.use(cors())
 app.use(express.json())
 
 // API Routes
