@@ -54,9 +54,10 @@ export const getVehicles = async (req, res) => {
 // Create vehicle
 export const createVehicle = async (req, res) => {
   try {
-    if (!canManageVehicles(req.user)) {
+    // Admin, Manager and Staff can add vehicles
+    if (!['admin', 'manager', 'staff'].includes(req.user.role)) {
       return res.status(403).json({
-        message: 'Only admin and managers can add vehicles'
+        message: 'You are not allowed to add vehicles'
       })
     }
 

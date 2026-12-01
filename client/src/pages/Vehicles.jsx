@@ -12,9 +12,14 @@ import {
 } from 'lucide-react'
 
 import API from '../services/api'
+import { useAuth } from '../context/AuthContext'
 import './Vehicles.css'
 
 function Vehicles() {
+  const { user } = useAuth()
+
+  const isAdminOrManager = ['admin', 'manager'].includes(user?.role)
+
   const [vehicles, setVehicles] = useState([])
   const [locations, setLocations] = useState([])
   const [loading, setLoading] = useState(true)
@@ -32,6 +37,7 @@ function Vehicles() {
     location: ''
   })
 
+  // Fetch vehicles and locations
   const fetchData = async () => {
     try {
       const [vehicleResponse, locationResponse] = await Promise.all([
@@ -56,6 +62,7 @@ function Vehicles() {
     fetchData()
   }, [])
 
+  // Handle form input
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -63,6 +70,7 @@ function Vehicles() {
     })
   }
 
+  // Open add form
   const openAddForm = () => {
     setEditingId(null)
 
@@ -77,6 +85,7 @@ function Vehicles() {
     setShowForm(true)
   }
 
+  // Open edit form
   const openEditForm = (vehicle) => {
     setEditingId(vehicle._id)
 
@@ -91,6 +100,7 @@ function Vehicles() {
     setShowForm(true)
   }
 
+  // Add or update vehicle
   const handleSubmit = async (e) => {
     e.preventDefault()
     setSaving(true)
@@ -117,6 +127,7 @@ function Vehicles() {
     }
   }
 
+  // Delete vehicle
   const handleDelete = async (id) => {
     const confirmed = window.confirm(
       'Are you sure you want to delete this vehicle?'
@@ -135,6 +146,7 @@ function Vehicles() {
     }
   }
 
+  // Search vehicles
   const filteredVehicles = vehicles.filter((vehicle) =>
     `${vehicle.vehicleNumber} ${vehicle.ownerName} ${vehicle.vehicleType}`
       .toLowerCase()
@@ -144,21 +156,30 @@ function Vehicles() {
   return (
     <div className="vehicles-page">
 
+      {/* Page Heading */}
       <div className="page-heading">
         <div>
           <h1>Vehicles</h1>
           <p>Manage registered vehicles across your parking locations.</p>
         </div>
 
-        <button className="add-vehicle-button" onClick={openAddForm}>
-          <Plus size={18} />
-          Add Vehicle
-        </button>
+        {/* All roles can add vehicles */}
+        {user && (
+          <button
+            className="add-vehicle-button"
+            onClick={openAddForm}
+          >
+            <Plus size={18} />
+            Add Vehicle
+          </button>
+        )}
       </div>
 
+      {/* Toolbar */}
       <div className="vehicles-toolbar">
         <div className="vehicles-search">
           <Search size={19} />
+
           <input
             type="text"
             placeholder="Search vehicle number or owner..."
@@ -172,8 +193,11 @@ function Vehicles() {
         </div>
       </div>
 
-      {error && <p className="vehicles-error">{error}</p>}
+      {error && (
+        <p className="vehicles-error">{error}</p>
+      )}
 
+      {/* Vehicles List */}
       {loading ? (
         <p className="vehicles-message">Loading vehicles...</p>
       ) : filteredVehicles.length === 0 ? (
@@ -215,29 +239,35 @@ function Vehicles() {
 
               <div className="vehicle-details">
                 <span>Location</span>
-                <strong>{vehicle.location?.name || 'Unknown Location'}</strong>
+                <strong>
+                  {vehicle.location?.name || 'Unknown Location'}
+                </strong>
               </div>
 
-              <div className="vehicle-actions">
-                <button onClick={() => openEditForm(vehicle)}>
-                  <Pencil size={16} />
-                  Edit
-                </button>
+              {/* Only Admin and Manager can edit/delete */}
+              {isAdminOrManager && (
+                <div className="vehicle-actions">
+                  <button onClick={() => openEditForm(vehicle)}>
+                    <Pencil size={16} />
+                    Edit
+                  </button>
 
-                <button
-                  className="delete-vehicle-button"
-                  onClick={() => handleDelete(vehicle._id)}
-                >
-                  <Trash2 size={16} />
-                  Delete
-                </button>
-              </div>
+                  <button
+                    className="delete-vehicle-button"
+                    onClick={() => handleDelete(vehicle._id)}
+                  >
+                    <Trash2 size={16} />
+                    Delete
+                  </button>
+                </div>
+              )}
 
             </div>
           ))}
         </div>
       )}
 
+      {/* Add / Edit Modal */}
       {showForm && (
         <div className="modal-overlay">
           <div className="vehicle-modal">
@@ -262,6 +292,7 @@ function Vehicles() {
 
               <div className="modal-form-group">
                 <label>Vehicle Number</label>
+
                 <input
                   type="text"
                   name="vehicleNumber"
@@ -274,6 +305,7 @@ function Vehicles() {
 
               <div className="modal-form-group">
                 <label>Owner Name</label>
+
                 <input
                   type="text"
                   name="ownerName"
@@ -286,6 +318,7 @@ function Vehicles() {
 
               <div className="modal-form-group">
                 <label>Phone Number</label>
+
                 <input
                   type="tel"
                   name="phone"
@@ -300,6 +333,7 @@ function Vehicles() {
 
                 <div className="modal-form-group">
                   <label>Vehicle Type</label>
+
                   <select
                     name="vehicleType"
                     value={formData.vehicleType}
@@ -312,6 +346,7 @@ function Vehicles() {
 
                 <div className="modal-form-group">
                   <label>Location</label>
+
                   <select
                     name="location"
                     value={formData.location}
@@ -321,7 +356,10 @@ function Vehicles() {
                     <option value="">Select Location</option>
 
                     {locations.map((location) => (
-                      <option key={location._id} value={location._id}>
+                      <option
+                        key={location._id}
+                        value={location._id}
+                      >
                         {location.name}
                       </option>
                     ))}
@@ -331,6 +369,7 @@ function Vehicles() {
               </div>
 
               <div className="modal-actions">
+
                 <button
                   type="button"
                   className="cancel-button"
@@ -350,6 +389,7 @@ function Vehicles() {
                       ? 'Update Vehicle'
                       : 'Save Vehicle'}
                 </button>
+
               </div>
 
             </form>
